@@ -14,19 +14,39 @@ public interface ProgressReport {
 	
 	public String getDescription();
 	
-	public ProgressReport withScoreCard(String title, int count);
+	public default ProgressReport withScoreCard(String title, int count) {
+		return withScoreCard(title, count, null);
+	}
+	
+	public ProgressReport withScoreCard(String title, int count, String description);
 	
 	public default ProgressReport withScoreCard(String title, int count, int maxCount) {
-		return withScoreCard(title, ScoreCardKind.NEUTRAL, count, maxCount);
+		return withScoreCard(title, ScoreCardKind.NEUTRAL, count, maxCount, null);
 	}
 	
-	public ProgressReport withScoreCard(String title, ScoreCardKind kind, int count, int maxCount);
+	public default ProgressReport withScoreCard(String title, int count, int maxCount, String description) {
+		return withScoreCard(title, ScoreCardKind.NEUTRAL, count, maxCount, description);
+	}
+	
+	public default ProgressReport withScoreCard(String title, ScoreCardKind kind, int count, int maxCount) {
+		return withScoreCard(title, kind, count, maxCount, null);
+	}
+	
+	public ProgressReport withScoreCard(String title, ScoreCardKind kind, int count, int maxCount, String description);
 	
 	public default ProgressReport withScoreCard(String title, double percentage) {
-		return withScoreCard(title, ScoreCardKind.NEUTRAL, percentage);
+		return withScoreCard(title, ScoreCardKind.NEUTRAL, percentage, null);
 	}
 	
-	public ProgressReport withScoreCard(String title, ScoreCardKind kind, double percentage);
+	public default ProgressReport withScoreCard(String title, double percentage, String description) {
+		return withScoreCard(title, ScoreCardKind.NEUTRAL, percentage, description);
+	}
+	
+	public default ProgressReport withScoreCard(String title, ScoreCardKind kind, double percentage) {
+		return withScoreCard(title, kind, percentage, null);
+	}
+	
+	public ProgressReport withScoreCard(String title, ScoreCardKind kind, double percentage, String description);
 	
 	public PieChart pieChart(String title);
 	
