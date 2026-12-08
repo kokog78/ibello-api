@@ -28,6 +28,8 @@ public interface ProgressReport {
 	
 	public ProgressReport withScoreCard(String title, ScoreCardKind kind, double percentage);
 	
+	public PieChart pieChart(String title);
+	
 	public <E extends Enum<?>> ProgressReport registerStatus(E status, String htmlColor);
 
 	public ProgressItem addItem(String id);
